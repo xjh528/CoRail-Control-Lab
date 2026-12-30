@@ -1,0 +1,17 @@
+/build/
+*.exe
+*.o
+*.obj
+*.elf
+*.bin
+*.hex
+*.map
+*.log
+*.zip
+*.pem
+*.key
+.env*
+.vscode/
+.idea/
+__pycache__/
+.DS_Store

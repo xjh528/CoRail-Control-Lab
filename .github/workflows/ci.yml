@@ -1,0 +1,20 @@
+name: Offline simulation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        cc: [gcc, clang]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Unit tests and replay integrity
+        env:
+          CC: ${{ matrix.cc }}
+        run: python3 tools/check.py
+      - name: Test the CSV reader
+        run: node tests/replay.mjs
